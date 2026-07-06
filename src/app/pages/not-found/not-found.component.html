@@ -1,0 +1,28 @@
+<section class="notfound">
+  <div class="notfound__bg dotgrid--light" aria-hidden="true"></div>
+  <div class="notfound__glow" aria-hidden="true"></div>
+
+  <div class="container-x">
+    <div class="notfound__inner">
+      <span class="notfound__mark" aria-hidden="true">
+        <app-logo variant="mark" theme="light"></app-logo>
+      </span>
+
+      <p class="notfound__code" aria-hidden="true">404</p>
+
+      <h1 class="notfound__title">That page has clocked off.</h1>
+
+      <p class="notfound__text">
+        The link may be old or the page has moved — let's get you back to work.
+      </p>
+
+      <div class="notfound__actions">
+        <a class="btn-mno btn-gold" routerLink="/">
+          Back to home
+          <app-icon name="arrow-right" [size]="18"></app-icon>
+        </a>
+        <a class="btn-mno btn-ghost-light" routerLink="/contact">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>

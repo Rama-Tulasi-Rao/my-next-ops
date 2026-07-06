@@ -1,0 +1,95 @@
+@import 'abstracts/mixins';
+
+:host { display: block; }
+
+/* Service detail blocks */
+.detail {
+  scroll-margin-top: 6rem;
+
+  & + & {
+    margin-top: clamp(3rem, 6vw, 5.5rem);
+    padding-top: clamp(3rem, 6vw, 5.5rem);
+    border-top: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.08));
+  }
+}
+
+.detail--reverse {
+  @include media(lg) {
+    .detail__media { order: 2; }
+    .detail__body { order: 1; }
+  }
+}
+
+.detail__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.detail__title {
+  margin: 0.75rem 0 0;
+}
+
+.detail__text {
+  margin: 1rem 0 0;
+  color: var(--text-muted);
+}
+
+.detail__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-pill, 999px);
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--navy-700);
+}
+
+.detail__benefits {
+  list-style: none;
+  margin: 1.5rem 0 2rem;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    color: var(--navy-700);
+
+    app-icon {
+      color: var(--gold-600);
+      flex: none;
+      margin-top: 2px;
+    }
+  }
+}
+
+/* Reassurance row under process steps */
+.reassure__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+  font-weight: 500;
+  color: var(--navy-700);
+
+  app-icon {
+    color: var(--gold-600);
+    flex: none;
+    margin-top: 2px;
+  }
+}

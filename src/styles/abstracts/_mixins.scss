@@ -1,0 +1,105 @@
+// =============================================================
+//  Mixins & helpers
+// =============================================================
+@use 'sass:map';
+@import 'config';
+
+// --- Responsive: min-width media query ------------------------
+@mixin media($bp) {
+  @if map.has-key($breakpoints, $bp) {
+    @media (min-width: map.get($breakpoints, $bp)) {
+      @content;
+    }
+  } @else {
+    @media (min-width: $bp) {
+      @content;
+    }
+  }
+}
+
+// --- Responsive: max-width (below breakpoint) -----------------
+@mixin media-down($bp) {
+  @if map.has-key($breakpoints, $bp) {
+    @media (max-width: (map.get($breakpoints, $bp) - 0.02px)) {
+      @content;
+    }
+  } @else {
+    @media (max-width: $bp) {
+      @content;
+    }
+  }
+}
+
+// --- Centered content container -------------------------------
+@mixin container($max: var(--container-max)) {
+  width: 100%;
+  max-width: $max;
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+
+  @include media(lg) {
+    padding-inline: var(--space-6);
+  }
+}
+
+// --- Glassmorphism panel --------------------------------------
+@mixin glass($tint: rgba(255, 255, 255, 0.72), $blur: 16px) {
+  background: $tint;
+  backdrop-filter: blur($blur) saturate(140%);
+  -webkit-backdrop-filter: blur($blur) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+@mixin glass-dark($tint: rgba(20, 36, 69, 0.55), $blur: 18px) {
+  background: $tint;
+  backdrop-filter: blur($blur) saturate(140%);
+  -webkit-backdrop-filter: blur($blur) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+// --- Dot-grid texture -----------------------------------------
+@mixin dot-grid($color: var(--grid-color), $size: var(--grid-size)) {
+  background-image: radial-gradient($color 1px, transparent 1px);
+  background-size: $size $size;
+}
+
+// --- Gold gradient text ---------------------------------------
+@mixin gold-text {
+  background: var(--grad-gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// --- Accessible focus ring ------------------------------------
+@mixin focus-ring($color: var(--gold-500)) {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(199, 154, 62, 0.45);
+  border-radius: var(--radius-sm);
+}
+
+// --- Multi-line clamp -----------------------------------------
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// --- Eyebrow label --------------------------------------------
+@mixin eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+// --- Section vertical rhythm ----------------------------------
+@mixin section-padding {
+  padding-block: var(--space-9);
+
+  @include media(lg) {
+    padding-block: var(--space-10);
+  }
+}

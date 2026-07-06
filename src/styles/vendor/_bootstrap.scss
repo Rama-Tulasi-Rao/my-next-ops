@@ -1,0 +1,32 @@
+// =============================================================
+//  Bootstrap 5 — selective import (grid + utilities + reboot only)
+//  Custom components are hand-built; we don't pull BS components.
+// =============================================================
+
+// --- Variable overrides (must precede the imports) ------------
+$font-family-sans-serif: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$headings-font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$primary: #142445;
+$secondary: #c79a3e;
+$body-color: #0b1220;
+$body-bg: #fcfcfd;
+$grid-gutter-width: 1.75rem;
+$enable-negative-margins: true;
+$enable-smooth-scroll: false; // handled by Angular router config
+$spacer: 1rem;
+
+// --- Core (functions/vars/mixins — no CSS output) -------------
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+
+// --- Layout + reboot + helpers + utilities API ----------------
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/helpers';
+@import 'bootstrap/scss/utilities/api';

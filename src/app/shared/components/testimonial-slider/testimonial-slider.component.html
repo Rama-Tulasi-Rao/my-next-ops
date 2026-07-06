@@ -1,0 +1,45 @@
+<div class="tslider" (mouseenter)="pause()" (focusin)="pause()">
+  <div class="tslider__viewport">
+    <div class="tslider__track" [style.transform]="'translateX(' + active * -100 + '%)'">
+      <figure class="tcard" *ngFor="let t of items" [attr.aria-hidden]="items[active] !== t">
+        <div class="tcard__media">
+          <img [src]="t.photo" [alt]="t.name + ', ' + t.role + ' at ' + t.company" width="220" height="260" loading="lazy" />
+          <span class="tcard__region">{{ t.region }}</span>
+        </div>
+        <div class="tcard__body">
+          <app-icon class="tcard__quote" name="quote" [size]="40"></app-icon>
+          <blockquote class="tcard__text">{{ t.quote }}</blockquote>
+          <div class="tcard__metric">
+            <app-icon name="trend-up" [size]="18"></app-icon>
+            {{ t.metric }}
+          </div>
+          <figcaption class="tcard__person">
+            <strong>{{ t.name }}</strong>
+            <span>{{ t.role }}, {{ t.company }}</span>
+          </figcaption>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="tslider__controls" *ngIf="items.length > 1">
+    <div class="tslider__dots">
+      <button
+        *ngFor="let t of items; let i = index"
+        class="tslider__dot"
+        [class.is-active]="i === active"
+        (click)="select(i)"
+        [attr.aria-label]="'Show testimonial ' + (i + 1)"
+        [attr.aria-current]="i === active"
+      ></button>
+    </div>
+    <div class="tslider__arrows">
+      <button class="tslider__arrow" (click)="prev()" aria-label="Previous testimonial">
+        <app-icon name="arrow-right" [size]="20"></app-icon>
+      </button>
+      <button class="tslider__arrow" (click)="next()" aria-label="Next testimonial">
+        <app-icon name="arrow-right" [size]="20"></app-icon>
+      </button>
+    </div>
+  </div>
+</div>

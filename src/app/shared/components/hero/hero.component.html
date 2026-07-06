@@ -1,0 +1,57 @@
+<section class="hero" [class.hero--center]="align === 'center'">
+  <div class="hero__bg dotgrid--light" aria-hidden="true"></div>
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="container-x hero__inner">
+    <div class="hero__copy">
+      <span class="eyebrow hero__eyebrow" *ngIf="eyebrow" [class.eyebrow--center]="align === 'center'">{{ eyebrow }}</span>
+      <h1 class="hero__title">
+        {{ title }}<span class="hero__accent" *ngIf="titleAccent"> {{ titleAccent }}</span
+        ><ng-container *ngIf="titleAfter"> {{ titleAfter }}</ng-container>
+      </h1>
+      <p class="hero__subtitle lead" *ngIf="subtitle">{{ subtitle }}</p>
+
+      <div class="hero__actions" *ngIf="primary || secondary">
+        <a class="btn-mno btn-gold btn-lg" *ngIf="primary" [routerLink]="primary.link" [fragment]="primary.fragment">
+          {{ primary.label }}
+          <app-icon name="arrow-right" [size]="18"></app-icon>
+        </a>
+        <a
+          class="btn-mno btn-ghost-light btn-lg"
+          *ngIf="secondary"
+          [routerLink]="secondary.link"
+          [fragment]="secondary.fragment"
+        >
+          {{ secondary.label }}
+        </a>
+      </div>
+
+      <p class="hero__note" *ngIf="note">
+        <app-icon name="check-circle" [size]="18"></app-icon>{{ note }}
+      </p>
+    </div>
+
+    <!-- Right rail: metric cluster (home) or image card (inner pages) -->
+    <div class="hero__aside" *ngIf="align === 'split' && (metrics.length || image)">
+      <div class="metric-cluster" *ngIf="metrics.length">
+        <div class="metric-cluster__head">
+          <span class="metric-cluster__dot"></span>
+          Live across UK · UAE · AU · US
+        </div>
+        <ul class="metric-cluster__grid">
+          <li class="mc" *ngFor="let m of metrics">
+            <span class="mc__num tabular">
+              <ng-container *ngIf="m.display; else mcNum">{{ m.display }}</ng-container>
+              <ng-template #mcNum>{{ m.prefix }}{{ m.value }}{{ m.suffix }}</ng-template>
+            </span>
+            <span class="mc__label">{{ m.label }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <figure class="hero__figure" *ngIf="image && !metrics.length">
+        <img [src]="image" [alt]="imageAlt" width="720" height="560" />
+      </figure>
+    </div>
+  </div>
+</section>

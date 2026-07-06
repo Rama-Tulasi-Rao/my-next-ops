@@ -1,0 +1,59 @@
+<footer class="ftr">
+  <div class="ftr__glow" aria-hidden="true"></div>
+  <div class="container-x ftr__inner">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <app-logo theme="dark"></app-logo>
+        <p class="ftr__blurb">
+          We build and run offshore teams for growing businesses in the UK, UAE, Australia and the US —
+          properly recruited, genuinely managed, accountable to a person you can call by name.
+        </p>
+        <ul class="ftr__social">
+          <li *ngFor="let s of company.social">
+            <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.name">
+              <app-icon [name]="s.icon" [size]="20"></app-icon>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <nav class="ftr__cols" aria-label="Footer">
+        <div class="ftr__col" *ngFor="let col of columns">
+          <h3 class="ftr__heading">{{ col.heading }}</h3>
+          <ul>
+            <li *ngFor="let link of col.links">
+              <a [routerLink]="link.path" [fragment]="link.fragment">{{ link.label }}</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="ftr__col ftr__col--contact">
+          <h3 class="ftr__heading">Talk to us</h3>
+          <ul class="ftr__contact">
+            <li>
+              <app-icon name="mail" [size]="18"></app-icon>
+              <a [href]="'mailto:' + company.email">{{ company.email }}</a>
+            </li>
+            <li *ngFor="let p of company.phones">
+              <app-icon name="phone" [size]="18"></app-icon>
+              <a [href]="'tel:' + p.tel">{{ p.region }} · {{ p.display }}</a>
+            </li>
+            <li>
+              <app-icon name="map-pin" [size]="18"></app-icon>
+              <span>{{ company.address.city }}, {{ company.address.country }}</span>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="ftr__bottom">
+      <p class="ftr__copy">© {{ year }} {{ company.name }}. All rights reserved.</p>
+      <ul class="ftr__legal">
+        <li><a routerLink="/">Privacy Policy</a></li>
+        <li><a routerLink="/">Terms of Service</a></li>
+        <li><a routerLink="/">Data Processing</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

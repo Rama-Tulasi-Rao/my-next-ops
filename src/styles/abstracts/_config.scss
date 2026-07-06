@@ -1,0 +1,12 @@
+// =============================================================
+//  SCSS-only config (NO CSS output — safe to @import anywhere)
+// =============================================================
+
+// Breakpoint map used by the `media` / `media-down` mixins
+$breakpoints: (
+  'sm': 576px,
+  'md': 768px,
+  'lg': 992px,
+  'xl': 1200px,
+  'xxl': 1400px,
+);

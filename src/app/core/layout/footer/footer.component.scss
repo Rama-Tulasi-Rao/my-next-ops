@@ -1,0 +1,84 @@
+@import 'abstracts/mixins';
+
+:host { display: block; }
+
+.ftr {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy-900);
+  color: rgba(234, 240, 255, 0.7);
+  padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+}
+.ftr__glow {
+  position: absolute;
+  top: -50%;
+  left: 12%;
+  width: 620px;
+  height: 620px;
+  max-width: 80vw;
+  background: radial-gradient(circle, rgba(199, 154, 62, 0.10) 0%, transparent 62%);
+  pointer-events: none;
+}
+.ftr__inner { position: relative; }
+
+.ftr__top {
+  display: grid;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  @include media(lg) { grid-template-columns: 1.1fr 2fr; gap: 4rem; }
+}
+
+.ftr__blurb { margin: 1.25rem 0 1.5rem; max-width: 34ch; font-size: 0.95rem; line-height: 1.65; }
+
+.ftr__social { display: flex; gap: 0.6rem; list-style: none; margin: 0; padding: 0; }
+.ftr__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: rgba(234, 240, 255, 0.8);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all var(--dur) var(--ease);
+}
+.ftr__social a:hover { color: var(--navy-900); background: var(--gold-400); border-color: var(--gold-400); transform: translateY(-2px); }
+
+.ftr__cols {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(2, 1fr);
+
+  @include media(md) { grid-template-columns: repeat(4, 1fr); }
+}
+.ftr__heading {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.ftr__cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; }
+.ftr__cols a { color: rgba(234, 240, 255, 0.7); font-size: 0.92rem; transition: color var(--dur) var(--ease); }
+.ftr__cols a:hover { color: var(--gold-400); }
+
+.ftr__col--contact { grid-column: span 2; @include media(md) { grid-column: auto; } }
+.ftr__contact li { display: flex; align-items: center; gap: 0.6rem; }
+.ftr__contact app-icon { color: var(--gold-400); flex: none; }
+
+.ftr__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.75rem;
+}
+.ftr__copy { margin: 0; font-size: 0.88rem; }
+.ftr__legal { display: flex; flex-wrap: wrap; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.ftr__legal a { color: rgba(234, 240, 255, 0.6); font-size: 0.85rem; }
+.ftr__legal a:hover { color: var(--gold-400); }

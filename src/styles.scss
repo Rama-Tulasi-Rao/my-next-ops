@@ -1,0 +1,19 @@
+// =============================================================
+//  My Next Ops — global stylesheet entry
+//  Fonts are loaded via angular.json (self-hosted @fontsource).
+// =============================================================
+
+// 1. Design tokens (:root custom properties — imported once)
+@import 'abstracts/tokens';
+
+// 2. Bootstrap 5 (grid + utilities + reboot only)
+@import 'vendor/bootstrap';
+
+// 3. Base element styles
+@import 'base/base';
+
+// 4. Global components
+@import 'components/buttons';
+
+// 5. Utilities & helpers
+@import 'utilities/utilities';

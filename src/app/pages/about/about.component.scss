@@ -1,0 +1,92 @@
+@import 'abstracts/mixins';
+
+:host { display: block; }
+
+/* Mission & Vision cards */
+.mv-card {
+  height: 100%;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border-radius: var(--radius-xl);
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.08));
+  box-shadow: var(--shadow-md);
+}
+.mv-card .eyebrow { margin-bottom: 1rem; }
+.mv-card__text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  line-height: 1.5;
+  color: var(--navy-700);
+}
+
+/* Spacing helpers for the stacked offshore / India blocks */
+.mt-6 { margin-top: var(--space-8, 4rem); }
+
+/* Team */
+.team-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.08));
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+.team-card__photo {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--navy-50, #eef1f6);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+.team-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.4rem;
+}
+.team-card__name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-family: var(--font-display);
+}
+.team-card__role {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--gold-600);
+}
+.team-card__bio {
+  margin: 0.3rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.team-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--navy-700);
+  text-decoration: none;
+
+  &:hover { color: var(--gold-600); }
+  app-icon { flex: none; }
+}

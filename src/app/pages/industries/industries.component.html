@@ -1,0 +1,94 @@
+<!-- Hero -->
+<app-hero
+  align="split"
+  eyebrow="Who we serve"
+  title="Offshore support built around"
+  titleAccent="your industry."
+  subtitle="We learn how your business actually runs — the tools, the deadlines, the quiet rules everyone in your sector takes for granted. That's the difference between a team that does tasks and one that understands the work."
+  [primary]="heroPrimary"
+  [secondary]="heroSecondary"
+  image="assets/images/scenes/office-building.jpg"
+  imageAlt="Modern corporate office building at dusk"
+></app-hero>
+
+<!-- Industries grid -->
+<section class="section">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        align="center"
+        eyebrow="Industries"
+        title="We go deep, not"
+        accent="wide"
+        text="Rather than claim to serve everyone, we specialise in a handful of sectors we know well — so your team arrives already fluent in the work."
+      ></app-section-heading>
+    </div>
+    <div class="row g-4 mt-4 mt-lg-5">
+      <div
+        class="col-md-6 col-lg-4"
+        *ngFor="let ind of industries; let i = index"
+        appReveal
+        [revealDelay]="(i % 3) * 90"
+      >
+        <app-industry-card [industry]="ind"></app-industry-card>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Proof / metric band -->
+<section class="section section--wash">
+  <div class="container-x">
+    <div class="row g-4 g-lg-5">
+      <div
+        class="col-6 col-lg-3"
+        *ngFor="let m of metrics; let i = index"
+        appReveal
+        [revealDelay]="i * 90"
+      >
+        <app-stat-counter [metric]="m"></app-stat-counter>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Don't see yours -->
+<section class="section section--navy has-grain">
+  <div class="container-x">
+    <div class="measure-center" appReveal>
+      <app-section-heading
+        align="center"
+        eyebrow="No sector listed?"
+        title="If yours isn't here, the model still"
+        accent="fits"
+        text="These are the industries we know best, not the limit of what we do. The way we recruit, manage and run a team travels well — tell us how your operation works and we'll build around it."
+      ></app-section-heading>
+      <div class="dsy-cta">
+        <a class="btn-mno btn-gold" routerLink="/contact">
+          Tell us about your business
+          <app-icon name="arrow-right" [size]="18"></app-icon>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        align="center"
+        eyebrow="In their words"
+        title="Teams doing the work,"
+        accent="sector by sector"
+      ></app-section-heading>
+    </div>
+    <div class="mt-5" appReveal>
+      <app-testimonial-slider [items]="testimonials"></app-testimonial-slider>
+    </div>
+  </div>
+</section>
+
+<!-- Closing CTA -->
+<app-cta-band></app-cta-band>

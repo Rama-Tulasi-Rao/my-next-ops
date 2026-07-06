@@ -1,0 +1,115 @@
+@import 'abstracts/mixins';
+
+:host { display: block; }
+
+.cform {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.cform__form { display: flex; flex-direction: column; gap: 1.25rem; }
+.cform__row {
+  display: grid;
+  gap: 1.25rem;
+  @include media(sm) { grid-template-columns: 1fr 1fr; }
+}
+
+.field { display: flex; flex-direction: column; gap: 0.45rem; }
+.field label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--navy-800);
+}
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink-900);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.field textarea { resize: vertical; min-height: 120px; }
+.field input::placeholder,
+.field textarea::placeholder { color: var(--ink-400); }
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--gold-400);
+  box-shadow: 0 0 0 3px rgba(199, 154, 62, 0.16);
+}
+.field small { color: var(--negative); font-size: 0.8rem; }
+.field--error input,
+.field--error textarea,
+.field--error select {
+  border-color: var(--negative);
+  background: rgba(194, 80, 63, 0.04);
+}
+
+.field__select { position: relative; }
+.field__select select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+.field__select app-icon {
+  position: absolute;
+  right: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--navy-500);
+  pointer-events: none;
+}
+
+.cform__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 0.25rem;
+}
+.cform__privacy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+
+  app-icon { color: var(--gold-600); }
+}
+.cform__error { margin: 0; color: var(--negative); font-size: 0.9rem; }
+
+.cform__done {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.5rem 0.5rem;
+
+  h3 { margin: 0; }
+  p { margin: 0; color: var(--text-muted); max-width: 34ch; }
+}
+.cform__done-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  color: var(--positive);
+  background: rgba(46, 158, 91, 0.12);
+  margin-bottom: 0.35rem;
+}

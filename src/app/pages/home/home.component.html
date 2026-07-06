@@ -1,0 +1,207 @@
+<!-- Hero -->
+<app-hero
+  eyebrow="Business operations, handled"
+  title="Run your back office"
+  titleAccent="offshore,"
+  titleAfter="managed end to end."
+  subtitle="We recruit, manage and run dedicated offshore teams for businesses in the UK, UAE, Australia and the US — so you cut cost, move faster, and get your time back."
+  [primary]="heroPrimary"
+  [secondary]="heroSecondary"
+  [metrics]="metrics"
+  note="30-day rolling contracts · Free replacement in the first 30 days"
+></app-hero>
+
+<!-- Trust bar -->
+<section class="section section--tight trust">
+  <div class="container-x">
+    <p class="trust__eyebrow">Trusted by growing teams across the UK, UAE, Australia &amp; the US</p>
+    <app-logo-marquee></app-logo-marquee>
+  </div>
+</section>
+
+<!-- Metric band -->
+<section class="section section--wash">
+  <div class="container-x">
+    <div class="row g-4 g-lg-5">
+      <div class="col-6 col-lg-3" *ngFor="let m of metrics; let i = index" appReveal [revealDelay]="i * 90">
+        <app-stat-counter [metric]="m"></app-stat-counter>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why My Next Ops -->
+<section class="section">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        eyebrow="Why My Next Ops"
+        title="A managed team, not a"
+        accent="marketplace"
+        text="The difference is accountability. You get people we recruit, train and manage — working your hours, to your standard, owned by someone you can call by name."
+      ></app-section-heading>
+    </div>
+    <div class="row g-4 mt-4 mt-lg-5">
+      <div class="col-md-6 col-lg-3" *ngFor="let f of features; let i = index" appReveal [revealDelay]="i * 90">
+        <app-feature-card [item]="f"></app-feature-card>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services overview -->
+<section class="section section--paper">
+  <div class="container-x">
+    <div class="split-head" appReveal>
+      <app-section-heading
+        eyebrow="What we do"
+        title="The team you'd hire if you had"
+        accent="time to hire"
+        text="From a single virtual assistant to a full operations department, we cover the roles that keep a business running."
+      ></app-section-heading>
+      <a class="btn-mno btn-outline-navy split-head__cta" routerLink="/services">
+        View all services
+        <app-icon name="arrow-right" [size]="18"></app-icon>
+      </a>
+    </div>
+    <div class="row g-4 mt-4 mt-lg-5">
+      <div class="col-md-6 col-lg-4" *ngFor="let s of services; let i = index" appReveal [revealDelay]="(i % 3) * 90">
+        <app-service-card [service]="s"></app-service-card>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="section" id="how-it-works">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        align="center"
+        eyebrow="How we work"
+        title="Four steps to a team that just"
+        accent="runs"
+        text="No drawn-out process, no surprises. Here's exactly how we get you from a first conversation to a working team."
+      ></app-section-heading>
+    </div>
+    <div class="mt-5">
+      <app-process-steps [steps]="steps"></app-process-steps>
+    </div>
+  </div>
+</section>
+
+<!-- Comparison -->
+<section class="section section--paper">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        align="center"
+        eyebrow="The honest comparison"
+        title="Three ways to run your"
+        accent="offshore ops"
+        text="Cheaper on paper often costs more in practice. Here's how a managed team compares to the alternatives."
+      ></app-section-heading>
+    </div>
+    <div class="mt-5" appReveal>
+      <app-comparison-table [columns]="comparisonColumns" [rows]="comparisonRows"></app-comparison-table>
+    </div>
+  </div>
+</section>
+
+<!-- Security & IP -->
+<section class="section section--navy has-grain">
+  <div class="container-x">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6" appReveal>
+        <app-section-heading
+          eyebrow="Security &amp; IP"
+          title="The reassurance your compliance team"
+          accent="actually wants"
+          text="Offshore doesn't have to mean a leap of faith. We put the controls, contracts and IP protection in writing before any data changes hands."
+        ></app-section-heading>
+      </div>
+      <div class="col-lg-6" appReveal [revealDelay]="120">
+        <div class="ip-panel">
+          <p class="ip-panel__line">
+            <app-icon name="check-circle" [size]="22"></app-icon>
+            You own all IP and work product — in writing, from day one.
+          </p>
+          <app-security-badges theme="navy"></app-security-badges>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Industries -->
+<section class="section">
+  <div class="container-x">
+    <div class="split-head" appReveal>
+      <app-section-heading
+        eyebrow="Who we serve"
+        title="Built around how your"
+        accent="industry works"
+        text="We go deep in a handful of sectors so your team understands the work, not just the tasks."
+      ></app-section-heading>
+      <a class="btn-mno btn-outline-navy split-head__cta" routerLink="/industries">
+        All industries
+        <app-icon name="arrow-right" [size]="18"></app-icon>
+      </a>
+    </div>
+    <div class="row g-4 mt-4 mt-lg-5">
+      <div class="col-md-6 col-lg-4" *ngFor="let ind of industries; let i = index" appReveal [revealDelay]="i * 90">
+        <app-industry-card [industry]="ind"></app-industry-card>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section section--paper">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        align="center"
+        eyebrow="In their words"
+        title="Results our clients can"
+        accent="put a number on"
+      ></app-section-heading>
+    </div>
+    <div class="mt-5" appReveal>
+      <app-testimonial-slider [items]="testimonials"></app-testimonial-slider>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container-x">
+    <div class="row g-5">
+      <div class="col-lg-5" appReveal>
+        <app-section-heading
+          eyebrow="Good questions"
+          title="The things buyers"
+          accent="always ask"
+          text="Straight answers on cost, quality, security and how the day-to-day actually works."
+        ></app-section-heading>
+        <a class="btn-mno btn-gold mt-4" routerLink="/contact">
+          Ask us anything
+          <app-icon name="arrow-right" [size]="18"></app-icon>
+        </a>
+      </div>
+      <div class="col-lg-7">
+        <app-faq-accordion [faqs]="faqs" [openFirst]="true"></app-faq-accordion>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="section section--paper">
+  <div class="container-x" appReveal>
+    <app-newsletter></app-newsletter>
+  </div>
+</section>
+
+<!-- Closing CTA -->
+<app-cta-band></app-cta-band>

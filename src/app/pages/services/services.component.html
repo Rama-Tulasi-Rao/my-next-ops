@@ -1,0 +1,166 @@
+<!-- Hero -->
+<app-hero
+  align="split"
+  eyebrow="Our services"
+  title="The team you'd hire if you had"
+  titleAccent="time to hire."
+  subtitle="From a single virtual assistant to a full operations department, we cover every role that keeps a business running — recruited, managed and run by us, working to your standard."
+  [primary]="heroPrimary"
+  [secondary]="heroSecondary"
+  image="assets/images/scenes/open-office.jpg"
+  imageAlt="An open-plan offshore operations office with a team at work"
+></app-hero>
+
+<!-- Service catalog -->
+<section class="section">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        align="center"
+        eyebrow="Everything we cover"
+        title="Seven ways to take work"
+        accent="off your plate"
+        text="Each service stands on its own or works as part of a managed department. Pick one to jump straight to the detail."
+      ></app-section-heading>
+    </div>
+    <div class="row g-4 mt-4 mt-lg-5">
+      <div
+        class="col-md-6 col-lg-4"
+        *ngFor="let s of services; let i = index"
+        appReveal
+        [revealDelay]="(i % 3) * 90"
+      >
+        <app-service-card [service]="s" [link]="'/services'"></app-service-card>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Service detail blocks -->
+<section class="section section--wash">
+  <div class="container-x">
+    <div
+      class="detail"
+      *ngFor="let s of services; let i = index"
+      [id]="s.slug"
+      [class.detail--reverse]="i % 2 === 1"
+      appReveal
+    >
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-lg-6 detail__media">
+          <img
+            class="detail__img"
+            [src]="s.image"
+            [alt]="s.title + ' — ' + s.tagline"
+            loading="lazy"
+            width="720"
+            height="540"
+          />
+        </div>
+        <div class="col-lg-6 detail__body">
+          <span class="eyebrow">{{ s.title }}</span>
+          <h3 class="detail__title">{{ s.tagline }}</h3>
+          <p class="detail__text">{{ s.description }}</p>
+
+          <div class="detail__chips">
+            <span class="chip" *ngFor="let h of s.handles">{{ h }}</span>
+          </div>
+
+          <ul class="detail__benefits">
+            <li *ngFor="let b of s.benefits">
+              <app-icon name="check" [size]="18"></app-icon>
+              <span>{{ b }}</span>
+            </li>
+          </ul>
+
+          <a class="btn-mno btn-gold" routerLink="/contact">
+            Talk about {{ s.title }}
+            <app-icon name="arrow-right" [size]="18"></app-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How engagement works -->
+<section class="section section--paper" id="engagement">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        align="center"
+        eyebrow="How engagement works"
+        title="Simple to start,"
+        accent="simple to leave"
+        text="No drawn-out procurement, no lock-in. Here's the path from a first call to a team that runs itself."
+      ></app-section-heading>
+    </div>
+    <div class="mt-5" appReveal>
+      <app-process-steps [steps]="steps"></app-process-steps>
+    </div>
+    <div class="row g-4 mt-4 mt-lg-5 reassure" appReveal>
+      <div class="col-md-4">
+        <p class="reassure__item">
+          <app-icon name="check-circle" [size]="22"></app-icon>
+          <span>30-day rolling contracts — leave with a month's notice, no penalty.</span>
+        </p>
+      </div>
+      <div class="col-md-4">
+        <p class="reassure__item">
+          <app-icon name="check-circle" [size]="22"></app-icon>
+          <span>Free replacement of any bad-fit hire inside the first 30 days.</span>
+        </p>
+      </div>
+      <div class="col-md-4">
+        <p class="reassure__item">
+          <app-icon name="check-circle" [size]="22"></app-icon>
+          <span>One named account manager who owns delivery and answers the phone.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Comparison -->
+<section class="section">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        align="center"
+        eyebrow="Managed vs the alternatives"
+        title="Why managed"
+        accent="wins"
+        text="Cheaper on paper often costs more in practice. Here's how a managed team stacks up against doing it yourself."
+      ></app-section-heading>
+    </div>
+    <div class="mt-5" appReveal>
+      <app-comparison-table [columns]="cols" [rows]="rows"></app-comparison-table>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section--paper">
+  <div class="container-x">
+    <div class="row g-5">
+      <div class="col-lg-5" appReveal>
+        <app-section-heading
+          eyebrow="Good questions"
+          title="The things buyers"
+          accent="always ask"
+          text="Straight answers on cost, quality, security and how the day-to-day actually works."
+        ></app-section-heading>
+        <a class="btn-mno btn-gold mt-4" routerLink="/contact">
+          Ask us anything
+          <app-icon name="arrow-right" [size]="18"></app-icon>
+        </a>
+      </div>
+      <div class="col-lg-7">
+        <app-faq-accordion [faqs]="faqs" [openFirst]="true"></app-faq-accordion>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Closing CTA -->
+<app-cta-band></app-cta-band>

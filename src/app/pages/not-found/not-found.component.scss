@@ -1,0 +1,100 @@
+@import 'abstracts/mixins';
+
+:host { display: block; }
+
+.notfound {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 72vh;
+  display: flex;
+  align-items: center;
+  background: var(--grad-hero);
+  color: var(--on-brand);
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.notfound__bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+  z-index: -2;
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 78%);
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 78%);
+}
+
+.notfound__glow {
+  position: absolute;
+  top: -25%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 760px;
+  height: 760px;
+  max-width: 95vw;
+  background: radial-gradient(circle, rgba(199, 154, 62, 0.18) 0%, transparent 62%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.notfound__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.4rem;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.notfound__mark {
+  display: inline-flex;
+  margin-bottom: 0.25rem;
+}
+
+.notfound__code {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-size: clamp(5.5rem, 18vw, 11rem);
+  @include gold-text;
+}
+
+.notfound__title {
+  margin: 0;
+  color: #fff;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+}
+
+.notfound__text {
+  margin: 0;
+  max-width: 34rem;
+  font-size: clamp(1.05rem, 1rem + 0.4vw, 1.22rem);
+  color: rgba(234, 240, 255, 0.82);
+}
+
+.notfound__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .notfound__inner > * {
+    animation: notFoundRise 0.7s var(--ease-out) both;
+  }
+  .notfound__code { animation-delay: 0.06s; }
+  .notfound__title { animation-delay: 0.14s; }
+  .notfound__text { animation-delay: 0.2s; }
+  .notfound__actions { animation-delay: 0.26s; }
+}
+
+@keyframes notFoundRise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}

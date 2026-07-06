@@ -1,0 +1,128 @@
+<!-- Hero -->
+<app-hero
+  align="center"
+  eyebrow="Contact us"
+  title="Book a strategy call."
+  subtitle="Fifteen minutes to talk through what you need. You'll speak to the person who runs your account — no call-centre queue."
+></app-hero>
+
+<!-- Form + trust rail -->
+<section class="section">
+  <div class="container-x">
+    <div class="row g-4 g-lg-5 align-items-start">
+      <!-- Form -->
+      <div class="col-lg-7" appReveal>
+        <app-contact-form></app-contact-form>
+      </div>
+
+      <!-- Trust rail -->
+      <div class="col-lg-5" appReveal [revealDelay]="120">
+        <aside class="rail">
+          <div class="rail__head">
+            <p class="eyebrow">We're here</p>
+            <h2 class="rail__title">Talk to a person</h2>
+            <p class="rail__lead">
+              Real people, real accountability. Reach us however suits you and
+              you'll get a considered reply — not an auto-responder.
+            </p>
+          </div>
+
+          <!-- Email -->
+          <a class="rail__row" [href]="'mailto:' + company.email">
+            <span class="rail__icon">
+              <app-icon name="mail" [size]="20"></app-icon>
+            </span>
+            <span class="rail__body">
+              <span class="rail__label">Email us</span>
+              <span class="rail__value">{{ company.email }}</span>
+            </span>
+            <app-icon class="rail__go" name="arrow-up-right" [size]="18"></app-icon>
+          </a>
+
+          <!-- Phones -->
+          <div class="rail__card">
+            <span class="rail__card-head">
+              <app-icon name="phone" [size]="20"></app-icon>
+              Call a local line
+            </span>
+            <ul class="rail__phones">
+              <li *ngFor="let phone of company.phones">
+                <a [href]="'tel:' + phone.tel">
+                  <span class="rail__region">{{ phone.region }}</span>
+                  <span class="rail__number">{{ phone.display }}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Response SLA -->
+          <div class="rail__note">
+            <app-icon name="clock" [size]="20"></app-icon>
+            <span>{{ company.responseSla }} — usually much sooner.</span>
+          </div>
+
+          <!-- Privacy reassurance -->
+          <div class="rail__note">
+            <app-icon name="shield-check" [size]="20"></app-icon>
+            <span>
+              Your details stay private. We use them only to reply and never
+              share them — fully GDPR compliant.
+            </span>
+          </div>
+
+          <!-- WhatsApp -->
+          <a class="btn-mno btn-outline-navy btn-block rail__wa" [href]="waLink" target="_blank" rel="noopener">
+            <app-icon name="phone" [size]="18"></app-icon>
+            Message us on WhatsApp
+          </a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What happens next -->
+<section class="section section--paper">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        align="center"
+        eyebrow="What happens next"
+        title="Three simple"
+        accent="steps"
+        text="No drawn-out process. From first hello to a working team, here's exactly how it goes."
+      ></app-section-heading>
+    </div>
+    <div class="mt-5" appReveal>
+      <app-process-steps [steps]="steps"></app-process-steps>
+    </div>
+  </div>
+</section>
+
+<!-- Map placeholder -->
+<section class="section">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        eyebrow="Where the work happens"
+        title="Our delivery centre in"
+        accent="Bengaluru"
+        text="Contact lines across your regions, with the team that runs your operations based here in India."
+      ></app-section-heading>
+    </div>
+    <div class="map mt-4 mt-lg-5" appReveal>
+      <div class="map__inner">
+        <span class="map__pin">
+          <app-icon name="map-pin" [size]="28"></app-icon>
+        </span>
+        <p class="map__name">{{ company.name }} · {{ company.address.line1 }}</p>
+        <address class="map__address">
+          {{ company.address.line2 }}<br />
+          {{ company.address.city }}, {{ company.address.region }} {{ company.address.postcode }}<br />
+          {{ company.address.country }}
+        </address>
+        <span class="map__hint">Interactive map</span>
+      </div>
+    </div>
+  </div>
+</section>

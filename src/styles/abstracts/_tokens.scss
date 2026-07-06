@@ -1,0 +1,128 @@
+// =============================================================
+//  My Next Ops — Design Tokens
+//  Navy + single gold accent on warm off-white.
+//  All runtime-themeable values live as CSS custom properties.
+// =============================================================
+
+:root {
+  // --- Navy scale (primary brand) ------------------------------
+  --navy-50:  #eef1f7;
+  --navy-100: #d5dcea;
+  --navy-200: #aebbd3;
+  --navy-300: #7e8fb4;
+  --navy-400: #4e6390;
+  --navy-500: #2c4270;
+  --navy-600: #1d2f55;
+  --navy-700: #142445; // primary brand surface
+  --navy-800: #0e1a33; // deep band
+  --navy-900: #0a1428; // near-black display
+
+  // --- Gold accent (the single accent) -------------------------
+  --gold-300: #e7c77a;
+  --gold-400: #d8b25a;
+  --gold-500: #c79a3e; // primary accent
+  --gold-600: #a87f2c; // hover / pressed
+
+  // --- Neutrals (warm, navy-biased) ----------------------------
+  --white:   #fcfcfd;
+  --paper:   #f6f7fb;
+  --ink-900: #0b1220;
+  --ink-600: #46506a;
+  --ink-400: #8a93a9;
+  --line:    #e3e7f0;
+
+  // --- Semantic (comparison table only) ------------------------
+  --positive: #2e9e5b;
+  --negative: #c2503f;
+
+  // --- Aliases (semantic roles) --------------------------------
+  --brand:        var(--navy-700);
+  --brand-deep:   var(--navy-900);
+  --accent:       var(--gold-500);
+  --accent-hover: var(--gold-600);
+  --bg:           var(--white);
+  --bg-alt:       var(--paper);
+  --text:         var(--ink-900);
+  --text-muted:   var(--ink-600);
+  --text-faint:   var(--ink-400);
+  --on-brand:     #eaf0ff;
+
+  // --- Gradients ------------------------------------------------
+  --grad-hero: linear-gradient(160deg, #142445 0%, #0a1428 100%);
+  --grad-band: radial-gradient(120% 140% at 50% 0%, #1d2f55 0%, #0a1428 70%);
+  --grad-gold: linear-gradient(180deg, #e7c77a 0%, #c79a3e 100%);
+  --grad-metric-wash: linear-gradient(180deg, #eef1f7 0%, #fcfcfd 100%);
+  --grad-gold-text: linear-gradient(92deg, #e7c77a 0%, #c79a3e 60%, #a87f2c 100%);
+
+  // dot-grid texture
+  --grid-color: rgba(20, 36, 69, 0.10);
+  --grid-color-light: rgba(255, 255, 255, 0.10);
+  --grid-size: 22px;
+
+  // --- Shadows (diffuse, low-alpha navy) -----------------------
+  --shadow-xs: 0 1px 2px rgba(10, 20, 40, 0.06);
+  --shadow-sm: 0 2px 8px rgba(10, 20, 40, 0.08);
+  --shadow-md: 0 8px 24px rgba(10, 20, 40, 0.10);
+  --shadow-lg: 0 20px 48px rgba(10, 20, 40, 0.14);
+  --shadow-xl: 0 32px 70px rgba(10, 20, 40, 0.18);
+  --shadow-gold: 0 10px 30px rgba(199, 154, 62, 0.30);
+  --shadow-inset-line: inset 0 -1px 0 var(--line);
+
+  // --- Typography ----------------------------------------------
+  --font-display: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-display: clamp(2.75rem, 1.6rem + 4.8vw, 5rem);
+  --fs-h1: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  --fs-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  --fs-h3: clamp(1.25rem, 1.05rem + 0.8vw, 1.5rem);
+  --fs-h4: 1.15rem;
+  --fs-stat: clamp(2.5rem, 1.8rem + 3vw, 4rem);
+  --fs-body: clamp(1rem, 0.97rem + 0.15vw, 1.125rem);
+  --fs-sm: 0.9375rem;
+  --fs-xs: 0.8125rem;
+  --fs-eyebrow: 0.8125rem;
+
+  --lh-tight: 1.08;
+  --lh-snug: 1.25;
+  --lh-body: 1.65;
+
+  --tracking-eyebrow: 0.14em;
+
+  // --- Spacing (8px base) --------------------------------------
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --space-11: 10rem;
+
+  // --- Radius ---------------------------------------------------
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 999px;
+
+  // --- Layout ---------------------------------------------------
+  --container-max: 1200px;
+  --container-narrow: 760px;
+  --header-height: 76px;
+
+  // --- Motion ---------------------------------------------------
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur: 260ms;
+  --dur-slow: 420ms;
+
+  --z-header: 1000;
+  --z-drawer: 1100;
+  --z-float: 900;
+  --z-toast: 1200;
+}

@@ -1,0 +1,160 @@
+<!-- Hero -->
+<app-hero
+  align="center"
+  eyebrow="Why choose us"
+  title="Why growing businesses pick"
+  titleAccent="My Next Ops."
+  subtitle="Real accountability, real management and people we've genuinely vetted. Not a marketplace of strangers — a team we recruit, run and stand behind, with one person who owns your account by name."
+  [primary]="heroPrimary"
+  [secondary]="heroSecondary"
+></app-hero>
+
+<!-- Differentiators -->
+<section class="section">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        align="center"
+        eyebrow="What sets us apart"
+        title="The difference is"
+        accent="who's accountable"
+        text="Plenty of firms can find you a person offshore. Far fewer will manage that person, own the result, and put their name to it. Here's what you get with us."
+      ></app-section-heading>
+    </div>
+    <div class="row g-4 mt-4 mt-lg-5">
+      <div class="col-md-6 col-lg-3" *ngFor="let f of features; let i = index" appReveal [revealDelay]="i * 90">
+        <app-feature-card [item]="f"></app-feature-card>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Metric band -->
+<section class="section section--wash">
+  <div class="container-x">
+    <div class="row g-4 g-lg-5">
+      <div class="col-6 col-lg-3" *ngFor="let m of metrics; let i = index" appReveal [revealDelay]="i * 90">
+        <app-stat-counter [metric]="m"></app-stat-counter>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- The comparison -->
+<section class="section">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        align="center"
+        eyebrow="The honest comparison"
+        title="How a managed team compares to the"
+        accent="alternatives"
+        text="Cheaper on paper often costs more in practice. Set us side by side with going it alone or standing up your own entity, and the trade-offs get clear fast."
+      ></app-section-heading>
+    </div>
+    <div class="mt-5" appReveal>
+      <app-comparison-table [columns]="cols" [rows]="rows"></app-comparison-table>
+    </div>
+  </div>
+</section>
+
+<!-- Reasons offshore + India -->
+<section class="section section--paper">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        align="center"
+        eyebrow="The case for offshore"
+        title="Why this model"
+        accent="actually works"
+        text="Two questions worth answering honestly: why hire offshore at all, and why build your team in India. Here's our thinking, without the spin."
+      ></app-section-heading>
+    </div>
+
+    <div class="wcu-block mt-5" appReveal>
+      <h3 class="wcu-block__title">Why offshore</h3>
+      <div class="row g-4 mt-2">
+        <div class="col-md-6 col-lg-3" *ngFor="let f of whyOffshore; let i = index" appReveal [revealDelay]="i * 90">
+          <app-feature-card [item]="f"></app-feature-card>
+        </div>
+      </div>
+    </div>
+
+    <div class="wcu-block mt-5" appReveal>
+      <h3 class="wcu-block__title">Why India</h3>
+      <div class="row g-4 mt-2">
+        <div class="col-md-6 col-lg-3" *ngFor="let f of whyIndia; let i = index" appReveal [revealDelay]="i * 90">
+          <app-feature-card [item]="f"></app-feature-card>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Security & trust -->
+<section class="section section--navy has-grain">
+  <div class="container-x">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6" appReveal>
+        <app-section-heading
+          eyebrow="Security &amp; trust"
+          title="The controls your compliance team"
+          accent="will ask for"
+          text="Offshore doesn't have to mean a leap of faith. We put the NDAs, the data agreements, the access controls and the IP protection in writing before anything sensitive changes hands."
+        ></app-section-heading>
+      </div>
+      <div class="col-lg-6" appReveal [revealDelay]="120">
+        <div class="ip-panel">
+          <p class="ip-panel__line">
+            <app-icon name="check-circle" [size]="22"></app-icon>
+            You own all IP and work product — in writing, from day one.
+          </p>
+          <app-security-badges theme="navy"></app-security-badges>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section section--paper">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        align="center"
+        eyebrow="In their words"
+        title="What it's like to"
+        accent="work with us"
+      ></app-section-heading>
+    </div>
+    <div class="mt-5" appReveal>
+      <app-testimonial-slider [items]="testimonials"></app-testimonial-slider>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container-x">
+    <div class="row g-5">
+      <div class="col-lg-5" appReveal>
+        <app-section-heading
+          eyebrow="Good questions"
+          title="The things buyers"
+          accent="always ask"
+          text="Straight answers on cost, vetting, security and how the day-to-day actually works."
+        ></app-section-heading>
+        <a class="btn-mno btn-gold mt-4" routerLink="/contact">
+          Book a strategy call
+          <app-icon name="arrow-right" [size]="18"></app-icon>
+        </a>
+      </div>
+      <div class="col-lg-7">
+        <app-faq-accordion [faqs]="faqs" [openFirst]="true"></app-faq-accordion>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Closing CTA -->
+<app-cta-band></app-cta-band>

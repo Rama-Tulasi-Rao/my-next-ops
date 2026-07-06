@@ -1,0 +1,104 @@
+// =============================================================
+//  Global button system (usable on <a> and <button>)
+// =============================================================
+@import 'abstracts/mixins';
+
+.btn-mno {
+  --btn-py: 0.85rem;
+  --btn-px: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: var(--btn-py) var(--btn-px);
+  font-family: var(--font-display);
+  font-size: 0.975rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+
+  svg { flex: none; }
+
+  &:active { transform: translateY(1px); }
+  &:focus-visible { @include focus-ring; }
+}
+
+// Primary — gold
+.btn-gold {
+  background: var(--gold-500);
+  color: var(--navy-900);
+  box-shadow: var(--shadow-sm);
+
+  &:hover {
+    color: var(--navy-900);
+    background: var(--grad-gold);
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-2px);
+  }
+}
+
+// Secondary on light — outline navy
+.btn-outline-navy {
+  background: transparent;
+  color: var(--navy-700);
+  border-color: var(--navy-200);
+
+  &:hover {
+    color: var(--navy-800);
+    border-color: var(--navy-700);
+    background: var(--navy-50);
+    transform: translateY(-2px);
+  }
+}
+
+// Secondary on dark — ghost light
+.btn-ghost-light {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(6px);
+
+  &:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.55);
+    transform: translateY(-2px);
+  }
+}
+
+// Text link button with arrow
+.btn-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--navy-700);
+
+  .arrow {
+    transition: transform var(--dur) var(--ease);
+  }
+  &:hover {
+    color: var(--gold-600);
+    .arrow { transform: translateX(4px); }
+  }
+}
+
+.btn-lg {
+  --btn-py: 1.05rem;
+  --btn-px: 2rem;
+  font-size: 1.05rem;
+}
+.btn-block { width: 100%; }

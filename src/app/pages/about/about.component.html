@@ -1,0 +1,194 @@
+<!-- Hero -->
+<app-hero
+  align="split"
+  eyebrow="About My Next Ops"
+  title="We run offshore back offices"
+  titleAccent="for operators who mean business."
+  subtitle="We build and run dedicated offshore teams that feel like your own — so a growing business gets the operational muscle of a much larger one, without the cost or the risk."
+  [primary]="heroPrimary"
+  [secondary]="heroSecondary"
+  image="assets/images/scenes/team-working-together.jpg"
+  imageAlt="A My Next Ops offshore delivery team working together at a shared desk"
+></app-hero>
+
+<!-- Mission & Vision -->
+<section class="section">
+  <div class="container-x">
+    <div class="row g-4 g-lg-5" appReveal>
+      <div class="col-lg-6">
+        <article class="mv-card">
+          <span class="eyebrow">Our mission</span>
+          <p class="mv-card__text">{{ mission }}</p>
+        </article>
+      </div>
+      <div class="col-lg-6">
+        <article class="mv-card">
+          <span class="eyebrow">Our vision</span>
+          <p class="mv-card__text">{{ vision }}</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our story -->
+<section class="section section--paper">
+  <div class="container-x">
+    <div class="row g-5 g-lg-6">
+      <div class="col-lg-5" appReveal>
+        <app-section-heading
+          eyebrow="Our story"
+          title="Why we"
+          accent="exist"
+          text="Not a marketplace, not a call-centre ticket queue — a company built to do offshore properly."
+        ></app-section-heading>
+      </div>
+      <div class="col-lg-7" appReveal [revealDelay]="120">
+        <div class="prose">
+          <p *ngFor="let para of story">{{ para }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Core values -->
+<section class="section">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        align="center"
+        eyebrow="What we value"
+        title="The principles behind"
+        accent="the work"
+        text="Six things we hold ourselves to on every account, whether it is one person or a whole department."
+      ></app-section-heading>
+    </div>
+    <div class="row g-4 mt-4 mt-lg-5">
+      <div
+        class="col-md-6 col-lg-4"
+        *ngFor="let value of values; let i = index"
+        appReveal
+        [revealDelay]="(i % 3) * 90"
+      >
+        <app-feature-card [item]="value"></app-feature-card>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why offshore -->
+<section class="section section--paper">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        eyebrow="The case for offshore"
+        title="Why offshore teams"
+        accent="work"
+        text="Done well, an offshore team is not a compromise on quality — it is a faster, more flexible way to build the capacity you need."
+      ></app-section-heading>
+    </div>
+    <div class="row g-4 mt-4 mt-lg-5">
+      <div
+        class="col-md-6 col-lg-3"
+        *ngFor="let feature of whyOffshore; let i = index"
+        appReveal
+        [revealDelay]="i * 90"
+      >
+        <app-feature-card [item]="feature"></app-feature-card>
+      </div>
+    </div>
+
+    <!-- Why India -->
+    <div class="mt-6 pt-4" appReveal>
+      <app-section-heading
+        eyebrow="Where we deliver from"
+        title="Why"
+        accent="India"
+        text="Our delivery base in Bengaluru gives you the talent, the language and the timezone overlap that make the day-to-day genuinely easy."
+      ></app-section-heading>
+    </div>
+    <div class="row g-4 mt-4 mt-lg-5">
+      <div
+        class="col-md-6 col-lg-3"
+        *ngFor="let feature of whyIndia; let i = index"
+        appReveal
+        [revealDelay]="i * 90"
+      >
+        <app-feature-card [item]="feature"></app-feature-card>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Meet the team -->
+<section class="section">
+  <div class="container-x">
+    <div appReveal>
+      <app-section-heading
+        eyebrow="The people"
+        title="Accountable, named,"
+        accent="and easy to reach"
+        text="No ticket queues and no faceless account. These are the people who own your delivery — and pick up the phone."
+      ></app-section-heading>
+    </div>
+    <div class="row g-4 mt-4 mt-lg-5">
+      <div
+        class="col-sm-6 col-lg-3"
+        *ngFor="let member of team; let i = index"
+        appReveal
+        [revealDelay]="(i % 4) * 90"
+      >
+        <article class="team-card">
+          <div class="team-card__photo">
+            <img
+              [src]="member.photo"
+              [alt]="member.name + ', ' + member.role + ' at My Next Ops'"
+              loading="lazy"
+              width="400"
+              height="400"
+            />
+          </div>
+          <div class="team-card__body">
+            <h3 class="team-card__name">{{ member.name }}</h3>
+            <p class="team-card__role">{{ member.role }}</p>
+            <p class="team-card__bio">{{ member.bio }}</p>
+            <a
+              *ngIf="member.linkedin"
+              class="team-card__link"
+              [href]="member.linkedin"
+              target="_blank"
+              rel="noopener"
+              [attr.aria-label]="'Connect with ' + member.name + ' on LinkedIn'"
+            >
+              <app-icon name="linkedin" [size]="18"></app-icon>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Security recap -->
+<section class="section section--navy has-grain">
+  <div class="container-x">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6" appReveal>
+        <app-section-heading
+          eyebrow="Security &amp; trust"
+          title="Built to pass your compliance team's"
+          accent="questions"
+          text="Your data, your customers and your reputation sit in our hands. We put the controls, contracts and IP protection in writing before any data changes hands."
+        ></app-section-heading>
+      </div>
+      <div class="col-lg-6" appReveal [revealDelay]="120">
+        <app-security-badges theme="navy"></app-security-badges>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Closing CTA -->
+<app-cta-band></app-cta-band>

@@ -1,0 +1,92 @@
+<div class="cform">
+  <!-- Success state -->
+  <div class="cform__done" *ngIf="state === 'success'">
+    <span class="cform__done-icon"><app-icon name="check-circle" [size]="34"></app-icon></span>
+    <h3>Thanks — your message is on its way.</h3>
+    <p>We’ll get back to you within one working day, usually sooner. Keep an eye on your inbox.</p>
+    <button type="button" class="btn-mno btn-outline-navy" (click)="reset()">Send another message</button>
+  </div>
+
+  <!-- Form -->
+  <form class="cform__form" *ngIf="state !== 'success'" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="cform__row">
+      <div class="field" [class.field--error]="invalid('name')">
+        <label for="c-name">Full name</label>
+        <input id="c-name" type="text" formControlName="name" autocomplete="name" placeholder="Jane Whitfield" />
+        <small *ngIf="invalid('name')">Please enter your name.</small>
+      </div>
+      <div class="field" [class.field--error]="invalid('company')">
+        <label for="c-company">Company</label>
+        <input id="c-company" type="text" formControlName="company" autocomplete="organization" placeholder="Acme Ltd" />
+        <small *ngIf="invalid('company')">Please enter your company.</small>
+      </div>
+    </div>
+
+    <div class="cform__row">
+      <div class="field" [class.field--error]="invalid('email')">
+        <label for="c-email">Work email</label>
+        <input id="c-email" type="email" formControlName="email" autocomplete="email" placeholder="jane@acme.com" />
+        <small *ngIf="invalid('email')">Enter a valid email address.</small>
+      </div>
+      <div class="field" [class.field--error]="invalid('phone')">
+        <label for="c-phone">Phone</label>
+        <input id="c-phone" type="tel" formControlName="phone" autocomplete="tel" placeholder="+44 20 1234 5678" />
+        <small *ngIf="invalid('phone')">Enter a valid phone number.</small>
+      </div>
+    </div>
+
+    <div class="cform__row">
+      <div class="field" [class.field--error]="invalid('country')">
+        <label for="c-country">Country</label>
+        <div class="field__select">
+          <select id="c-country" formControlName="country">
+            <option value="" disabled selected>Select your country</option>
+            <option *ngFor="let r of regions" [value]="r.name">{{ r.name }}</option>
+            <option value="Other">Somewhere else</option>
+          </select>
+          <app-icon name="chevron-down" [size]="18"></app-icon>
+        </div>
+        <small *ngIf="invalid('country')">Please choose a country.</small>
+      </div>
+      <div class="field" [class.field--error]="invalid('service')">
+        <label for="c-service">Service you’re interested in</label>
+        <div class="field__select">
+          <select id="c-service" formControlName="service">
+            <option value="" disabled selected>Select a service</option>
+            <option *ngFor="let s of services" [value]="s">{{ s }}</option>
+            <option value="Not sure yet">Not sure yet — help me decide</option>
+          </select>
+          <app-icon name="chevron-down" [size]="18"></app-icon>
+        </div>
+        <small *ngIf="invalid('service')">Please choose a service.</small>
+      </div>
+    </div>
+
+    <div class="field" [class.field--error]="invalid('message')">
+      <label for="c-message">How can we help?</label>
+      <textarea
+        id="c-message"
+        rows="5"
+        formControlName="message"
+        placeholder="Tell us a little about the roles you need or the work you’d like to hand off."
+      ></textarea>
+      <small *ngIf="invalid('message')">A sentence or two is plenty.</small>
+    </div>
+
+    <div class="cform__foot">
+      <button type="submit" class="btn-mno btn-gold btn-lg" [disabled]="state === 'submitting'">
+        <span *ngIf="state !== 'submitting'">Send my enquiry</span>
+        <span *ngIf="state === 'submitting'">Sending…</span>
+        <app-icon name="arrow-right" [size]="18" *ngIf="state !== 'submitting'"></app-icon>
+      </button>
+      <p class="cform__privacy">
+        <app-icon name="lock" [size]="15"></app-icon>
+        Your details stay private and are only used to reply.
+      </p>
+    </div>
+
+    <p class="cform__error" *ngIf="state === 'error'">
+      Something went wrong sending that. Please try again, or email us directly.
+    </p>
+  </form>
+</div>

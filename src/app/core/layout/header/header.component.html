@@ -1,0 +1,52 @@
+<header class="hdr" [class.hdr--scrolled]="scrolled" [class.hdr--open]="mobileOpen">
+  <div class="container-x hdr__bar">
+    <a class="hdr__brand" routerLink="/" aria-label="My Next Ops — home">
+      <app-logo></app-logo>
+    </a>
+
+    <nav class="hdr__nav" aria-label="Primary">
+      <a
+        *ngFor="let item of nav"
+        class="hdr__link"
+        [routerLink]="item.path"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+      >
+        {{ item.label }}
+      </a>
+    </nav>
+
+    <div class="hdr__actions">
+      <a class="btn-mno btn-gold hdr__cta" [routerLink]="cta.path">{{ cta.label }}</a>
+      <button
+        class="hdr__burger"
+        type="button"
+        (click)="toggleMobile()"
+        [attr.aria-expanded]="mobileOpen"
+        aria-label="Toggle menu"
+        aria-controls="mobile-drawer"
+      >
+        <app-icon [name]="mobileOpen ? 'close' : 'menu'" [size]="26"></app-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div class="hdr__drawer" id="mobile-drawer" [class.is-open]="mobileOpen">
+    <nav class="hdr__drawer-nav" aria-label="Mobile">
+      <a
+        *ngFor="let item of nav"
+        class="hdr__drawer-link"
+        [routerLink]="item.path"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+        (click)="closeMobile()"
+      >
+        {{ item.label }}
+        <app-icon name="arrow-right" [size]="18"></app-icon>
+      </a>
+    </nav>
+    <a class="btn-mno btn-gold btn-block btn-lg" [routerLink]="cta.path" (click)="closeMobile()">{{ cta.label }}</a>
+  </div>
+</header>
+<div class="hdr__scrim" [class.is-open]="mobileOpen" (click)="closeMobile()" aria-hidden="true"></div>

@@ -1,0 +1,210 @@
+<!-- ============ Hero ============ -->
+<section class="pf-hero">
+  <div class="pf-hero__bg dotgrid--light" aria-hidden="true"></div>
+  <div class="pf-hero__glow" aria-hidden="true"></div>
+
+  <div class="container-x pf-hero__inner">
+    <div class="pf-hero__copy">
+      <span class="eyebrow pf-hero__eyebrow">{{ p.role }}</span>
+      <h1 class="pf-hero__name">{{ p.name }}</h1>
+      <p class="pf-hero__current">
+        <app-icon name="building" [size]="18"></app-icon>{{ p.currentLine }}
+      </p>
+      <p class="pf-hero__statement">{{ p.heroStatement }}</p>
+      <p class="pf-hero__loc"><app-icon name="map-pin" [size]="16"></app-icon>{{ p.location }}</p>
+      <div class="pf-hero__actions">
+        <a class="btn-mno btn-gold btn-lg" [href]="p.linkedin" target="_blank" rel="noopener">
+          <app-icon name="linkedin" [size]="18"></app-icon> Connect
+        </a>
+        <a class="btn-mno btn-ghost-light btn-lg" routerLink="/contact">
+          Work with us <app-icon name="arrow-right" [size]="18"></app-icon>
+        </a>
+      </div>
+    </div>
+
+    <div class="pf-hero__portrait">
+      <div class="pf-portrait">
+        <img
+          *ngIf="p.photo && !photoError; else monogram"
+          [src]="p.photo"
+          [alt]="p.name + ' — ' + p.role"
+          width="440"
+          height="520"
+          (error)="onPhotoError()"
+        />
+        <ng-template #monogram><span class="pf-portrait__initials">{{ p.initials }}</span></ng-template>
+        <span class="pf-portrait__badge">
+          <strong>19+</strong>
+          <span>years in<br />operations</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Impact stats ============ -->
+<section class="section section--wash pf-stats">
+  <div class="container-x">
+    <div class="row g-4 g-lg-5">
+      <div class="col-6 col-lg-3" *ngFor="let s of p.impactStats; let i = index" appReveal [revealDelay]="i * 80">
+        <div class="pf-stat">
+          <span class="pf-stat__val tabular">{{ s.value }}</span>
+          <span class="pf-stat__label">{{ s.label }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ About ============ -->
+<section class="section">
+  <div class="container-x">
+    <div class="row g-5">
+      <div class="col-lg-5" appReveal>
+        <span class="eyebrow">About</span>
+        <h2 class="pf-h2">Operations is where strategy <span class="text-gradient-gold">becomes real</span>.</h2>
+        <div class="pf-approach">
+          <span class="pf-approach__head">How I work</span>
+          <ul>
+            <li *ngFor="let a of p.approach"><app-icon name="bolt" [size]="16"></app-icon>{{ a }}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-7" appReveal [revealDelay]="100">
+        <div class="pf-prose">
+          <p *ngFor="let para of p.aboutIntro">{{ para }}</p>
+        </div>
+        <ul class="pf-check">
+          <li *ngFor="let b of p.careerBullets">
+            <app-icon name="check-circle" [size]="18"></app-icon><span>{{ b }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Expertise ============ -->
+<section class="section section--paper">
+  <div class="container-x">
+    <div class="text-center" appReveal>
+      <span class="eyebrow eyebrow--center">What I do</span>
+      <h2 class="pf-h2 measure-center">Building the engine room of high-growth businesses</h2>
+    </div>
+    <div class="row g-4 mt-4 mt-lg-5">
+      <div class="col-md-6 col-lg-4" *ngFor="let e of p.expertise; let i = index" appReveal [revealDelay]="(i % 3) * 90">
+        <article class="pf-xcard">
+          <span class="pf-xcard__icon"><app-icon [name]="e.icon" [size]="24"></app-icon></span>
+          <h3 class="pf-xcard__t">{{ e.title }}</h3>
+          <p class="pf-xcard__x">{{ e.text }}</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Career journey ============ -->
+<section class="section">
+  <div class="container-x">
+    <div appReveal>
+      <span class="eyebrow">Career journey</span>
+      <h2 class="pf-h2">Nineteen years, six global brands, three markets</h2>
+    </div>
+    <ol class="pf-timeline mt-4 mt-lg-5">
+      <li class="pf-tl" *ngFor="let e of p.experience; let i = index" appReveal [revealDelay]="i < 3 ? i * 80 : 0">
+        <span class="pf-tl__logo">{{ e.company.charAt(0) }}</span>
+        <div class="pf-tl__card">
+          <div class="pf-tl__head">
+            <div>
+              <h3 class="pf-tl__role">{{ e.role }}</h3>
+              <p class="pf-tl__company">{{ e.company }}<span *ngIf="e.type"> · {{ e.type }}</span></p>
+            </div>
+            <span class="pf-tl__period">
+              {{ e.period }}<span *ngIf="e.duration" class="pf-tl__dur"> · {{ e.duration }}</span>
+            </span>
+          </div>
+          <p class="pf-tl__loc" *ngIf="e.location"><app-icon name="map-pin" [size]="14"></app-icon>{{ e.location }}</p>
+          <p class="pf-tl__para" *ngFor="let para of e.paras">{{ para }}</p>
+          <ul class="pf-check" *ngIf="e.bullets?.length">
+            <li *ngFor="let b of e.bullets"><app-icon name="check" [size]="16"></app-icon><span>{{ b }}</span></li>
+          </ul>
+          <ul class="pf-tags" *ngIf="e.skills?.length">
+            <li *ngFor="let sk of e.skills">{{ sk }}</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ Brands ============ -->
+<section class="section section--navy has-grain pf-brands">
+  <div class="container-x">
+    <div class="text-center" appReveal>
+      <span class="eyebrow eyebrow--center">Where I've delivered</span>
+      <h2 class="pf-h2 pf-h2--light measure-center">Trusted with operations at the world's most demanding brands</h2>
+    </div>
+    <ul class="pf-brandlist" appReveal>
+      <li *ngFor="let b of [p.currentCompany].concat(p.pastBrands)">{{ b }}</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ Skills / Certs / Education ============ -->
+<section class="section section--paper">
+  <div class="container-x">
+    <div class="row g-4 g-lg-5">
+      <!-- Skills -->
+      <div class="col-lg-6" appReveal>
+        <div class="pf-panel">
+          <h3 class="pf-panel__t"><app-icon name="sparkle" [size]="20"></app-icon>Top skills</h3>
+          <ul class="pf-chips">
+            <li *ngFor="let s of p.skills">{{ s }}</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Certifications + Education -->
+      <div class="col-lg-6" appReveal [revealDelay]="100">
+        <div class="pf-panel mb-4">
+          <h3 class="pf-panel__t"><app-icon name="shield-check" [size]="20"></app-icon>Certifications</h3>
+          <ul class="pf-certs">
+            <li *ngFor="let c of p.certifications">
+              <div>
+                <span class="pf-certs__name">{{ c.name }}</span>
+                <span class="pf-certs__meta">{{ c.issuer }}<span *ngIf="c.issued"> · {{ c.issued }}</span></span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="pf-panel">
+          <h3 class="pf-panel__t"><app-icon name="grad-cap" [size]="20"></app-icon>Education</h3>
+          <ul class="pf-edu">
+            <li *ngFor="let ed of p.education">
+              <span class="pf-edu__school">{{ ed.school }}</span>
+              <span class="pf-edu__meta" *ngIf="ed.degree || ed.field">{{ ed.degree }}<span *ngIf="ed.degree && ed.field"> · </span>{{ ed.field }}</span>
+              <span class="pf-edu__years" *ngIf="ed.years">{{ ed.years }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Contact ============ -->
+<section class="section section--navy pf-contact has-grain">
+  <div class="pf-contact__glow" aria-hidden="true"></div>
+  <div class="container-x pf-contact__inner" appReveal>
+    <span class="eyebrow eyebrow--center">Let's talk</span>
+    <h2 class="pf-h2 pf-h2--light">Scaling operations, building an offshore team, or hiring a leader?</h2>
+    <p class="pf-contact__text lead">Reach out on LinkedIn, or start a conversation with the My Next Ops team.</p>
+    <div class="pf-contact__actions">
+      <a class="btn-mno btn-gold btn-lg" [href]="p.linkedin" target="_blank" rel="noopener">
+        <app-icon name="linkedin" [size]="18"></app-icon> Connect on LinkedIn
+      </a>
+      <a class="btn-mno btn-ghost-light btn-lg" routerLink="/contact">
+        Book a Strategy Call <app-icon name="arrow-right" [size]="18"></app-icon>
+      </a>
+    </div>
+  </div>
+</section>

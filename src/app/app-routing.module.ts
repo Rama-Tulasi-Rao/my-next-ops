@@ -28,6 +28,10 @@ const routes: Routes = [
     loadChildren: () => import('./pages/contact/contact.module').then((m) => m.ContactModule),
   },
   {
+    path: 'profile',
+    loadChildren: () => import('./pages/profile/profile.module').then((m) => m.ProfileModule),
+  },
+  {
     path: '**',
     loadChildren: () => import('./pages/not-found/not-found.module').then((m) => m.NotFoundModule),
   },

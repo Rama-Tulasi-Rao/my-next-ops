@@ -51,6 +51,7 @@ export const MAIN_NAV: NavItem[] = [
   { label: 'Industries', path: '/industries' },
   { label: 'Why Us', path: '/why-choose-us' },
   { label: 'About', path: '/about' },
+  { label: 'Profile', path: '/profile' },
   { label: 'Contact', path: '/contact' },
 ];
 
